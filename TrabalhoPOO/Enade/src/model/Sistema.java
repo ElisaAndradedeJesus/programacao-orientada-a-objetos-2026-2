@@ -1,11 +1,31 @@
+package model;
+
+import java.util.List;
 import java.util.ArrayList;
+import java.util.Comparator;
+
+import model.Area;
+import model.Curso;
+import model.Aluno;
+import model.AlunoConcluinte;
+import model.AlunoIngressante;
+
+/**
+ * Classe que representa o sistema de gerenciamento de áreas, cursos e alunos.
+ * Aqui são armazenadas as listas de áreas, cursos e alunos, e métodos para manipular esses dados.
+ * 
+ * @areas Lista de áreas no sistema.
+ * @cursos Lista de cursos no sistema.
+ * @alunos Lista de alunos no sistema.
+ * Sistema
+ */
 
 public class Sistema {
-    private ArrayList<Area> areas;
-    private ArrayList<Curso> cursos;
-    private ArrayList<Aluno> alunos;
+    private List<Area> areas;
+    private List<Curso> cursos;
+    private List<Aluno> alunos;
 
-    Sistema(){
+    public Sistema(){
         this.areas = new ArrayList<>();
         this.cursos = new ArrayList<>();
         this.alunos = new ArrayList<>();
@@ -25,8 +45,22 @@ public class Sistema {
         this.alunos.add(aluno);
     }
 
-    public ArrayList<Curso> listarResultados(int conceito) {
-        ArrayList<Curso> resultado = new ArrayList<>();
+    public void removerArea(Area area) {
+        areas.remove(area);
+    }
+
+    public void removerCurso(Curso curso, Area area) {
+        area.getCursos().remove(curso);
+        cursos.remove(curso);
+    }
+
+    public void removerAluno(Aluno aluno, Curso curso) {
+        curso.getAlunos().remove(aluno);
+        alunos.remove(aluno);
+    }
+
+    public List<Curso> listarResultados(int conceito) {
+        List<Curso> resultado = new ArrayList<>();
 
         for (Curso curso : cursos) {
             if (curso.calcularConceito() == conceito) {
@@ -34,27 +68,38 @@ public class Sistema {
             }
         }
 
+        // Usa a ordem natural de Curso, por nome e código.
+        resultado.sort(null);
         return resultado;
     }
 
-    public ArrayList<Curso> listarResultados(String nomeArea){
-        ArrayList<Curso> resultado = new ArrayList<>();
+    public List<Curso> listarResultados(String nomeArea){
+        List<Curso> resultado = new ArrayList<>();
 
         for (Area area : areas) {
             if (area.getNome().equalsIgnoreCase(nomeArea)) {
                 resultado.addAll(area.getCursos());
             }
         }
+        // Inverte apenas a média para listar o maior desempenho primeiro.
+        Comparator<Curso> porDesempenho = Comparator
+            .comparingDouble(Curso::calcularMedia)
+            .reversed()
+            .thenComparing(Curso::getNome)
+            .thenComparing(Curso::getCodigo);
 
+             resultado.sort(porDesempenho);
         return resultado;
     }
 
-    public ArrayList<Area> getAreas(){
+    public List<Area> getAreas(){
         return this.areas;
     }
 
-    public ArrayList<Aluno> listarAlunosIrregulares() {
-        ArrayList<Aluno> alunosIrregulares = new ArrayList<>();
+
+
+    public List<Aluno> listarAlunosIrregulares() {
+        List<Aluno> alunosIrregulares = new ArrayList<>();
 
         for (Aluno aluno : alunos) {
             if (aluno instanceof AlunoConcluinte) {
@@ -67,6 +112,8 @@ public class Sistema {
             }
         }
 
+        // Usa a ordem natural de Aluno, por nome e matrícula.
+        alunosIrregulares.sort(null);
         return alunosIrregulares;
     }
 
@@ -79,7 +126,7 @@ public class Sistema {
         return null;
     }
 
-    public ArrayList<Curso> getCursos(){
+    public List<Curso> getCursos(){
         return this.cursos;
     }
 
@@ -91,7 +138,7 @@ public class Sistema {
         }
         return null;
     }
-    public ArrayList<Aluno> getAlunos(){
+    public List<Aluno> getAlunos(){
         return this.alunos;
     }
 
@@ -122,3 +169,4 @@ public class Sistema {
         return null;
     }
 }
+

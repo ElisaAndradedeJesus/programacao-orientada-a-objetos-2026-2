@@ -1,0 +1,80 @@
+AREA;A01;Informática
+AREA;A02;Engenharia
+AREA;A03;Saúde
+AREA;A04;Educação
+AREA;A05;Comunicação
+AREA;A06;Artes
+AREA;A07;Gestão
+AREA;A08;Ciências Humanas
+AREA;A09;Ciências Naturais
+AREA;A10;Direito
+CURSO;C01;Sistemas de Informação;A01
+CURSO;C02;Ciência da Computação;A01
+CURSO;C03;Engenharia Civil;A02
+CURSO;C04;Engenharia Elétrica;A02
+CURSO;C05;Enfermagem;A03
+CURSO;C06;Fisioterapia;A03
+CURSO;C07;Pedagogia;A04
+CURSO;C08;Letras;A04
+CURSO;C09;Jornalismo;A05
+CURSO;C10;Publicidade;A05
+CURSO;C11;Artes Visuais;A06
+CURSO;C12;Música;A06
+CURSO;C13;Administração;A07
+CURSO;C14;Ciências Contábeis;A07
+CURSO;C15;História;A08
+CURSO;C16;Sociologia;A08
+CURSO;C17;Biologia;A09
+CURSO;C18;Química;A09
+CURSO;C19;Direito;A10
+CURSO;C20;Serviços Jurídicos;A10
+INGRESSANTE;M001;Ana da Silva;true;2;C01
+CONCLUINTE;M026;Ana Oliveira;true;true;0.0;10.0;C06
+INGRESSANTE;M002;Bruno da Silva;true;1;C02
+CONCLUINTE;M027;Bruno Oliveira;true;true;1.0;9.0;C07
+INGRESSANTE;M003;Camila da Silva;true;2;C03
+CONCLUINTE;M028;Camila Oliveira;true;true;2.0;8.0;C08
+INGRESSANTE;M004;Daniel da Silva;true;1;C04
+CONCLUINTE;M029;Daniel Oliveira;true;true;3.0;7.0;C09
+INGRESSANTE;M005;Elisa da Silva;true;2;C05
+CONCLUINTE;M030;Elisa Oliveira;true;true;4.0;6.0;C10
+INGRESSANTE;M006;Felipe da Silva;false;1;C06
+CONCLUINTE;M031;Felipe Oliveira;false;true;5.0;5.0;C11
+INGRESSANTE;M007;Gabriela da Silva;false;2;C07
+CONCLUINTE;M032;Gabriela Oliveira;false;true;6.0;4.0;C12
+INGRESSANTE;M008;Hugo da Silva;false;1;C08
+CONCLUINTE;M033;Hugo Oliveira;false;true;7.0;3.0;C13
+INGRESSANTE;M009;Isabela da Silva;false;2;C09
+CONCLUINTE;M034;Isabela Oliveira;false;true;8.0;2.0;C14
+INGRESSANTE;M010;João da Silva;false;1;C10
+CONCLUINTE;M035;João Oliveira;false;true;9.0;1.0;C15
+INGRESSANTE;M011;Karen da Silva;false;2;C11
+CONCLUINTE;M036;Karen Oliveira;false;false;0.0;0.0;C16
+INGRESSANTE;M012;Lucas da Silva;false;1;C12
+CONCLUINTE;M037;Lucas Oliveira;false;false;0.0;0.0;C17
+INGRESSANTE;M013;Mariana da Silva;false;2;C13
+CONCLUINTE;M038;Mariana Oliveira;false;false;0.0;0.0;C18
+INGRESSANTE;M014;Nicolas da Silva;false;1;C14
+CONCLUINTE;M039;Nicolas Oliveira;false;false;0.0;0.0;C19
+INGRESSANTE;M015;Olívia da Silva;false;2;C15
+CONCLUINTE;M040;Olívia Oliveira;false;false;0.0;0.0;C20
+INGRESSANTE;M016;Paulo da Silva;false;1;C16
+CONCLUINTE;M041;Paulo Oliveira;false;false;0.0;0.0;C01
+INGRESSANTE;M017;Quitéria da Silva;false;2;C17
+CONCLUINTE;M042;Quitéria Oliveira;false;false;0.0;0.0;C02
+INGRESSANTE;M018;Rafael da Silva;false;1;C18
+CONCLUINTE;M043;Rafael Oliveira;false;false;0.0;0.0;C03
+INGRESSANTE;M019;Sofia da Silva;false;2;C19
+CONCLUINTE;M044;Sofia Oliveira;false;false;0.0;0.0;C04
+INGRESSANTE;M020;Tiago da Silva;false;1;C20
+CONCLUINTE;M045;Tiago Oliveira;false;false;0.0;0.0;C05
+INGRESSANTE;M021;Úrsula da Silva;false;2;C01
+CONCLUINTE;M046;Úrsula Oliveira;false;false;0.0;0.0;C06
+INGRESSANTE;M022;Vítor da Silva;false;1;C02
+CONCLUINTE;M047;Vítor Oliveira;false;false;0.0;0.0;C07
+INGRESSANTE;M023;Wesley da Silva;false;2;C03
+CONCLUINTE;M048;Wesley Oliveira;false;false;0.0;0.0;C08
+INGRESSANTE;M024;Yara da Silva;false;1;C04
+CONCLUINTE;M049;Yara Oliveira;false;false;0.0;0.0;C09
+INGRESSANTE;M025;Zélia da Silva;false;2;C05
+CONCLUINTE;M050;Zélia Oliveira;false;false;0.0;0.0;C10

@@ -1,7 +1,8 @@
+package model;
 public class AlunoIngressante extends Aluno {
     private int semIngresso;
     
-    AlunoIngressante(String nome, String matricula, int semIngresso) {
+    public AlunoIngressante(String nome, String matricula, int semIngresso) {
         super(nome, matricula);
         this.semIngresso = semIngresso;
     }

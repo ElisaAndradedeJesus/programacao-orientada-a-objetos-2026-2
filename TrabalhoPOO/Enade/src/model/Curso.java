@@ -1,11 +1,23 @@
-import java.util.ArrayList;
+package model;
 
-public class Curso {
+import java.util.ArrayList;
+import java.util.List;
+
+/**
+ * Classe que representa um curso no sistema.
+ * 
+ * @codigo Código único do curso.
+ * @nome Nome do curso.
+ * @alunos Lista de alunos matriculados no curso.
+ * Curso
+ */
+
+public class Curso implements Comparable<Curso> {
     private String codigo;
     private String nome;
-    private ArrayList<Aluno> alunos;
+    private List<Aluno> alunos;
 
-    Curso(String nome, String codigo) {
+    public Curso(String nome, String codigo) {
         this.codigo = codigo;
         this.nome = nome;
         this.alunos = new ArrayList<>();
@@ -51,7 +63,7 @@ public class Curso {
 
 
     public AlunoIngressante[] ingressantes() {
-        ArrayList<AlunoIngressante> resultado = new ArrayList<>();
+        List<AlunoIngressante> resultado = new ArrayList<>();
 
         for (Aluno aluno : this.alunos) {
             if (aluno instanceof AlunoIngressante) {
@@ -64,7 +76,7 @@ public class Curso {
     }
 
     public AlunoIngressante[] ingressantes(int semestre) {
-        ArrayList<AlunoIngressante> resultado = new ArrayList<>();
+        List<AlunoIngressante> resultado = new ArrayList<>();
 
         for (AlunoIngressante ingressante : ingressantes()) {
             if (ingressante.getSemIngresso() == semestre) {
@@ -82,8 +94,19 @@ public class Curso {
     public String getNome() {
         return nome;  
     }
-    public ArrayList<Aluno> getAlunos() {
+    public List<Aluno> getAlunos() {
         return alunos;
+    }
+
+    @Override
+    public int compareTo(Curso outro) {
+        int porNome = this.getNome().compareTo(outro.getNome());
+
+        if (porNome != 0) {
+            return porNome;
+        }
+
+        return this.getCodigo().compareTo(outro.getCodigo());
     }
     
 }
